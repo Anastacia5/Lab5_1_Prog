@@ -24,7 +24,13 @@ public class XmlParser {
     private static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
 
     /**
-     * Загружает коллекцию из файла, читая его через Scanner.
+     * Загружает коллекцию из XML-файла, читая его через Scanner.
+     * Парсит содержимое с помощью регулярных выражений.
+     *
+     * @param scanner Scanner для чтения файла
+     * @return LinkedHashMap с загруженными элементами
+     * @throws IOException если ошибка чтения файла
+     * @throws ParseException если ошибка парсинга даты
      */
     public static LinkedHashMap<String, SpaceMarine> loadCollection(Scanner scanner) throws IOException, ParseException {
         LinkedHashMap<String, SpaceMarine> collection = new LinkedHashMap<>();
@@ -34,7 +40,6 @@ public class XmlParser {
         }
         String xml = content.toString();
 
-        // Ищем все entry
         Pattern entryPattern = Pattern.compile("<entry\\s+key=\"([^\"]+)\">(.*?)</entry>", Pattern.DOTALL);
         Matcher entryMatcher = entryPattern.matcher(xml);
         while (entryMatcher.find()) {
@@ -45,9 +50,13 @@ public class XmlParser {
         }
         return collection;
     }
-
+    /**
+     * Парсит XML-представление одного SpaceMarine.
+     * @param xml строка с XML-данными десантника
+     * @return объект SpaceMarine
+     * @throws ParseException если ошибка парсинга даты
+     */
     private static SpaceMarine parseSpaceMarine(String xml) throws ParseException {
-        // Парсим простые теги
         Long id = Long.parseLong(extractTag(xml, "id"));
         String name = extractTag(xml, "name");
         Coordinates coords = parseCoordinates(extractTag(xml, "coordinates"));
@@ -66,13 +75,21 @@ public class XmlParser {
         marine.setCreationDate(creationDate);
         return marine;
     }
-
+    /**
+     * Парсит XML-представление координат.
+     * @param xml строка с XML-данными координат
+     * @return объект Coordinates
+     */
     private static Coordinates parseCoordinates(String xml) {
         Integer x = Integer.parseInt(extractTag(xml, "x"));
         Long y = Long.parseLong(extractTag(xml, "y"));
         return new Coordinates(x, y);
     }
-
+    /**
+     * Парсит XML-представление главы.
+     * @param xml строка с XML-данными главы
+     * @return объект Chapter
+     */
     private static Chapter parseChapter(String xml) {
         String name = extractTag(xml, "name");
         Long marinesCount = Long.parseLong(extractTag(xml, "marinesCount"));
@@ -80,7 +97,10 @@ public class XmlParser {
     }
 
     /**
-     * Извлекает содержимое тега (первое вхождение).
+     * Извлекает содержимое указанного XML-тега.
+     * @param xml строка с XML-данными
+     * @param tag имя тега
+     * @return содержимое тега или пустая строка, если тег не найден
      */
     private static String extractTag(String xml, String tag) {
         Pattern p = Pattern.compile("<" + tag + ">(.*?)</" + tag + ">", Pattern.DOTALL);
@@ -89,7 +109,10 @@ public class XmlParser {
     }
 
     /**
-     * Сохраняет коллекцию в файл через OutputStreamWriter.
+     * Сохраняет коллекцию в XML-файл через OutputStreamWriter.
+     * @param writer OutputStreamWriter для записи в файл
+     * @param collection коллекция для сохранения
+     * @throws IOException если ошибка записи в файл
      */
     public static void saveCollection(OutputStreamWriter writer, LinkedHashMap<String, SpaceMarine> collection) throws IOException {
         writer.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
@@ -102,7 +125,13 @@ public class XmlParser {
         writer.write("</collection>\n");
         writer.flush();
     }
-
+    /**
+     * Записывает XML-представление одного SpaceMarine.
+     * @param writer OutputStreamWriter для записи
+     * @param m объект SpaceMarine
+     * @param indent отступ для форматирования
+     * @throws IOException если ошибка записи
+     */
     private static void writeSpaceMarine(OutputStreamWriter writer, SpaceMarine m, String indent) throws IOException {
         writer.write(indent + "<spacemarine>\n");
         writer.write(indent + "  <id>" + m.getId() + "</id>\n");
@@ -128,7 +157,9 @@ public class XmlParser {
     }
 
     /**
-     * Экранирует спецсимволы XML.
+     * Экранирует специальные символы для корректного XML.
+     * @param s строка для экранирования
+     * @return экранированная строка
      */
     private static String escapeXml(String s) {
         if (s == null) return "";

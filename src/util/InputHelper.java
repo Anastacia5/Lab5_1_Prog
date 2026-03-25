@@ -3,14 +3,30 @@ package util;
 import model.*;
 import java.util.*;
 
-//помощник ввода с консоли, дает методы для чтения примитивово, перечислений и составных объектов
+/**
+ * Вспомогательный класс для ввода данных с консоли
+ * Предоставляет методы для чтения примитивных типов, перечислений и составных объектов
+ * с валидацией вводимых значений и возможностью повторного ввода при ошибках.
+ */
 public class InputHelper {
+    /** Сканер для чтения ввода из консоли */
     private final Scanner scanner;
-
+    /**
+     * Конструктор класса InputHelper.
+     *
+     * @param scanner объект Scanner для чтения ввода
+     */
     public InputHelper(Scanner scanner){
         this.scanner = scanner;
     }
-    // читает строку. если nullable = true, пустая строка возвращается как null
+
+    /**
+     * Читает строку из консоли.
+     *
+     * @param promt приглашения для ввода
+     * @param nullable разрешено ли значение null (пустая строка)
+     * @return введённая строка, или null если nullable = true и введена пустая строка
+     */
     public String readString(String promt, boolean nullable){
         while (true){
             System.out.print(promt + ": ");
@@ -25,7 +41,13 @@ public class InputHelper {
             }
         }
     }
-    //читает целое число integer с проверкой min < x (если задано)
+    /**
+     * Читает целое число (Integer) с проверкой минимального значения.
+     * @param promt приглашение к вводу
+     * @param min минимальное допустимое значение (исключительно)
+     * @param nullable разрешён ли null
+     * @return введённое число или null, если nullable=true и введена пустая строка
+     */
     public Integer readInt(String promt, Integer min, boolean nullable){
         while(true){
             String line = readString(promt, nullable);
@@ -42,7 +64,14 @@ public class InputHelper {
             }
         }
     }
-    // читает длинное целое Long с проверкой min < x<= max
+    /**
+     * Читает длинное целое число (Long) с проверкой минимального и максимального значений.
+     * @param prompt приглашение к вводу
+     * @param min минимальное допустимое значение (исключительно)
+     * @param max максимальное допустимое значение (включительно)
+     * @param nullable разрешён ли null
+     * @return введённое число или null, если nullable=true и введена пустая строка
+     */
     public Long readLong(String prompt, Long min, Long max, boolean nullable) {
         while (true) {
             String line = readString(prompt, nullable);
@@ -63,7 +92,13 @@ public class InputHelper {
             }
         }
     }
-    // читает целое число с плавающей точкой float с проверкой >0
+    /**
+     * Читает число с плавающей точкой (Float) с проверкой минимального значения.
+     * @param prompt приглашение к вводу
+     * @param min минимальное допустимое значение (исключительно)
+     * @param nullable разрешён ли null
+     * @return введённое число или null, если nullable=true и введена пустая строка
+     */
     public Float readFloat(String prompt, Float min, boolean nullable) {
         while (true) {
             String line = readString(prompt, nullable);
@@ -80,7 +115,15 @@ public class InputHelper {
             }
         }
     }
-    // читает значение перечисления
+    /**
+     * Читает значение перечисления (enum).
+     * Выводит список допустимых значений перед вводом.
+     * @param prompt приглашение к вводу
+     * @param enumClass класс перечисления
+     * @param nullable разрешён ли null
+     * @return выбранная константа перечисления или null, если nullable=true и введена пустая строка
+     * @param <T> тип перечисления
+     */
     public <T extends Enum<T>> T readEnum(String prompt, Class<T> enumClass, boolean nullable) {
         T[] constants = enumClass.getEnumConstants();
         System.out.println("Доступные значения: " + Arrays.toString(constants));
@@ -94,19 +137,32 @@ public class InputHelper {
             }
         }
     }
-    // читает координаты
+    /**
+     * Читает координаты десантника.
+     * Последовательно запрашивает x и y с установленными ограничениями.
+     * @return объект Coordinates с введёнными значениями
+     */
     public Coordinates readCoordinates() {
         Integer x = readInt("Введите координату x (целое, больше -514)", -514, false);
         Long y = readLong("Введите координату y (целое, ≤ 371)", null, 371L, false);
         return new Coordinates(x, y);
     }
-    // читает главу
+    /**
+     * Читает главу (Chapter).
+     * Запрашивает название и количество десантников с проверкой ограничений.
+     * @return объект Chapter с введёнными значениями
+     */
     public Chapter readChapter() {
         String name = readString("Введите название главы", false);
         Long count = readLong("Введите количество десантников в главе (>0, ≤1000)", 0L, 1000L, false);
         return new Chapter(name, count);
     }
-    // читает объект SpaceMarine без id и creatioDate
+    /**
+     * Читает все поля объекта SpaceMarine.
+     * Поля id и creationDate не запрашиваются (генерируются автоматически).
+     * Для nullable полей (weaponType, meleeWeapon) разрешён пустой ввод.
+     * @return новый объект SpaceMarine с введёнными данными
+     */
     public SpaceMarine readSpaceMarine() {
         String name = readString("Введите имя десантника", false);
         Coordinates coords = readCoordinates();
