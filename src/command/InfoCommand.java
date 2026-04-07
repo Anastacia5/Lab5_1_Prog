@@ -8,8 +8,6 @@ import java.util.Scanner;
 /**
  * Команда info - выводит информацию о коллекции.
  * Показывает тип коллекции, дату инициализации и количество элементов.
- * @author Ваше имя
- * @version 1.0
  */
 public class InfoCommand implements Command{
     /**

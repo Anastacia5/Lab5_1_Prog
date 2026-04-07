@@ -12,8 +12,6 @@ import java.util.Scanner;
 /**
  * Команда save - сохраняет текущую коллекцию в XML-файл.
  * Использует путь из переменной окружения SPACE_MARINE_FILE.
- * @author Ваше имя
- * @version 1.0
  */
 public class SaveCommand implements Command{
     /** Имя файла для сохранения */
