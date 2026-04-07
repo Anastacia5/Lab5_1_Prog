@@ -7,8 +7,6 @@ import java.util.Scanner;
 /**
  * Интерфейс для всех команд интерактивного режима.
  * Каждая команда должна реализовывать метод execute и предоставлять описание.
- * @author Ваше имя
- * @version 1.0
  */
 public interface Command {
 

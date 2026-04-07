@@ -7,8 +7,6 @@ import java.util.Scanner;
 /**
  * Команда help - выводит справку по всем доступным командам.
  * Показывает описание каждой зарегистрированной команды.
- * @author Ваше имя
- * @version 1.0
  */
 public class HelpCommand implements Command {
     private final CommandInvoker invoker;

@@ -7,8 +7,6 @@ import java.util.Scanner;
 /**
  * Команда exit - завершает работу программы без сохранения коллекции.
  * Принудительно завершает JVM с кодом 0.
- * @author Ваше имя
- * @version 1.0
  */
 public class ExitCommand implements Command{
     /**
