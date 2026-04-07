@@ -38,7 +38,7 @@ public class CommandInvoker {
 
         Command cmd = commands.get(commandName);
         if (cmd == null) {
-            System.out.println("Неизвестная команда. Введите 'help' для справки.");
+            System.out.println("Неизвестная команда. Введите 'help' для справки. ");
             return;
         }
         try {
